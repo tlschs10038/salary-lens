@@ -1,0 +1,14 @@
+{
+  "name": "salary-lens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "내 연봉은 몇 초? · Salary Lens — 연봉을 시간과 가격으로 번역하는 브라우저 로컬 계산기",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "og": "node scripts/render-og.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

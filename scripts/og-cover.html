@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: "Inter var";
+    src: url("../assets/fonts/inter-var.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #f3efe4;
+    color: #14130f;
+    font-family: "Inter var", "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", sans-serif;
+  }
+  .edge { position: absolute; inset: 0; border: 10px solid #14130f; }
+  .brand {
+    position: absolute; left: 58px; top: 46px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .mark { width: 18px; height: 18px; background: #e23d18; }
+  .brand b { font-size: 21px; font-weight: 800; letter-spacing: .12em; }
+  .brand span { font-size: 17px; font-weight: 600; color: #6c6658; padding-left: 14px; border-left: 1.5px solid rgba(20,19,15,.42); }
+
+  h1 {
+    position: absolute; left: 50px; top: 102px;
+    font-size: 166px; line-height: .94; font-weight: 900; letter-spacing: -.065em;
+    white-space: nowrap;
+  }
+  h1 em { font-style: normal; color: #e23d18; }
+
+  .rule { position: absolute; left: 58px; top: 424px; width: 700px; height: 2px; background: #14130f; }
+
+  .sub {
+    position: absolute; left: 58px; top: 444px; width: 700px;
+  }
+  .sub .lead { font-size: 32px; font-weight: 800; letter-spacing: -.035em; line-height: 1.2; }
+  .sub .lead u { text-decoration: none; color: #e23d18; border-bottom: 5px solid #e23d18; padding-bottom: 2px; }
+  .sub .small { margin-top: 12px; font-size: 19px; font-weight: 500; color: #3b382e; letter-spacing: -.01em; }
+
+  .panel {
+    position: absolute; right: 56px; top: 78px; width: 338px; height: 476px;
+    background-color: #14130f;
+    background-image: linear-gradient(rgba(243,239,228,.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(243,239,228,.14) 1px, transparent 1px);
+    background-size: 42px 42px;
+    border-top: 8px solid #e23d18;
+    color: #f3efe4;
+    padding: 24px 24px 20px;
+  }
+  .p-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: #d8d2c0; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #ff7250; margin-right: 7px; box-shadow: 0 0 0 4px rgba(255,114,80,.25); }
+  .p-state { border: 1px solid rgba(243,239,228,.22); padding: 4px 7px; font-size: 10px; letter-spacing: .08em; color: #9b9482; }
+  .p-meta { display: flex; justify-content: space-between; align-items: baseline; margin-top: 26px; font-size: 12.5px; color: #9b9482; }
+  .p-meta b { font-family: "Inter var", sans-serif; font-weight: 600; font-size: 14px; letter-spacing: .05em; color: #d8d2c0; }
+  .p-money { margin-top: 12px; font-size: 54px; font-weight: 800; letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
+  .p-money i { font-style: normal; color: #ff7250; margin-right: 4px; }
+  .p-per { margin-top: 12px; font-size: 15px; color: #cfc8b6; }
+  .p-per b { color: #ff7250; font-weight: 700; }
+  .p-rates { display: grid; grid-template-columns: 1fr 1fr; margin-top: 24px; border-top: 1px solid rgba(243,239,228,.18); border-bottom: 1px solid rgba(243,239,228,.18); }
+  .p-rates div { padding: 11px 0 12px; }
+  .p-rates div:nth-child(even) { border-left: 1px solid rgba(243,239,228,.18); padding-left: 16px; }
+  .p-rates span { display: block; font-size: 10.5px; letter-spacing: .1em; color: #9b9482; }
+  .p-rates b { display: block; margin-top: 3px; font-size: 21px; font-weight: 700; letter-spacing: -.02em; font-family: "Inter var", "Noto Sans KR", sans-serif; }
+  .p-foot { margin-top: 20px; font-size: 13px; color: #cfc8b6; }
+  .p-foot b { color: #f3efe4; font-weight: 700; }
+  .p-url { margin-top: 12px; font-size: 12px; font-family: "Inter var", sans-serif; letter-spacing: .02em; color: #9b9482; }
+
+  .foot {
+    position: absolute; left: 58px; right: 58px; bottom: 30px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 15px; font-weight: 700; letter-spacing: .01em;
+  }
+  .foot .l { font-family: "Inter var", sans-serif; font-size: 18px; font-weight: 800; letter-spacing: .01em; }
+  .foot .r { color: #3b382e; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .gdot { width: 9px; height: 9px; border-radius: 50%; background: #1d6a49; }
+</style>
+</head>
+<body>
+  <div class="edge"></div>
+  <div class="brand">
+    <span class="mark"></span>
+    <b>SALARY LENS</b>
+    <span>내 연봉은 몇 초?</span>
+  </div>
+
+  <h1>내 연봉은<br><em>몇 초</em>?</h1>
+
+  <div class="rule"></div>
+  <div class="sub">
+    <p class="lead">커피 5,500원 = 내 근무 <u>21분 49초</u></p>
+    <p class="small">연봉을 넣고, 모든 가격을 내 시간으로 번역해 보세요.</p>
+  </div>
+
+  <div class="panel">
+    <div class="p-head"><span><span class="dot"></span>LIVE · 노동 카운터</span><span class="p-state">가동 중</span></div>
+    <div class="p-meta"><span>이 화면을 연 뒤 흐른 시간</span><b>00:01:47</b></div>
+    <div class="p-money"><i>₩</i>12,438</div>
+    <div class="p-per">초당 <b>₩4.20</b>씩 쌓이는 중</div>
+    <div class="p-rates">
+      <div><span>초당</span><b>₩4.20</b></div>
+      <div><span>분당</span><b>₩252</b></div>
+      <div><span>시간당</span><b>₩15,125</b></div>
+      <div><span>하루 8h</span><b>₩121,001</b></div>
+    </div>
+    <div class="p-foot">커피 한 잔까지 <b>21분 49초</b></div>
+    <div class="p-url">tlschs10038.github.io/salary-lens</div>
+  </div>
+
+  <div class="foot">
+    <span class="l">tlschs10038.github.io/salary-lens</span>
+    <span class="r"><span class="gdot"></span>입력값 저장 0 · 전송 0 · 광고 0</span>
+  </div>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>내 연봉은 몇 초? · Salary Lens — 연봉을 시간과 가격으로 번역하는 계산기</title>
+  <meta name="description" content="연봉이나 월 실수령액을 넣으면 커피 한 잔, 배달음식, 스마트폰 값이 내 근무 몇 초·몇 분·며칠인지 바로 보여 줍니다. 실시간 노동 카운터, 매일 습관 5년 복리, 연봉 +500만 원 세후 체감까지. 입력값 저장·전송 없이 브라우저에서만 계산합니다.">
+  <link rel="canonical" href="https://tlschs10038.github.io/salary-lens/">
+  <meta name="theme-color" content="#f3efe4">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Salary Lens">
+  <meta name="keywords" content="내 연봉은 몇 초, 연봉 시간 환산, 실수령액 계산기, 초당 급여, 연봉 인상 세후, 매일 소비 복리, 자유일수, 2026 연봉 실수령">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Salary Lens">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="내 연봉은 몇 초? · Salary Lens">
+  <meta property="og:description" content="커피 5,500원은 내 근무 몇 분일까? 연봉을 넣고 가격을 내 시간으로 번역해 보세요. 실시간 노동 카운터·5년 복리·연봉 인상 세후 체감.">
+  <meta property="og:url" content="https://tlschs10038.github.io/salary-lens/">
+  <meta property="og:image" content="https://tlschs10038.github.io/salary-lens/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="내 연봉은 몇 초? Salary Lens — 연봉을 시간과 가격으로 번역하는 계산기">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="내 연봉은 몇 초? · Salary Lens">
+  <meta name="twitter:description" content="커피 5,500원은 내 근무 몇 분일까? 연봉을 넣고 가격을 내 시간으로 번역해 보세요.">
+  <meta name="twitter:image" content="https://tlschs10038.github.io/salary-lens/assets/img/og-cover.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://tlschs10038.github.io/salary-lens/#app",
+        "name": "내 연봉은 몇 초? · Salary Lens",
+        "url": "https://tlschs10038.github.io/salary-lens/",
+        "description": "연봉이나 월 실수령액을 넣으면 일상 소비 가격을 내 실제 근무 시간으로 번역하고, 실시간 노동 카운터·매일 습관 복리·연봉 인상 세후 체감을 보여 주는 브라우저 로컬 금융 감각 계산기입니다.",
+        "applicationCategory": "FinanceApplication",
+        "applicationSubCategory": "Personal finance calculator",
+        "operatingSystem": "Any modern web browser",
+        "browserRequirements": "Requires JavaScript",
+        "inLanguage": "ko-KR",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        },
+        "featureList": [
+          "실시간 노동 카운터 (초당·분당·시간당·일당 실수령액)",
+          "가격 → 내 근무 시간 번역기 (프리셋 6종 + 직접 입력)",
+          "매일 습관 5년·10년 복리 및 자유일수 환산",
+          "연봉 +500만 원 인상 세후 체감 비교 (2026년 간이 추정)",
+          "프리셋 4종과 주당 근무시간 조정",
+          "결과 한 줄 텍스트 복사",
+          "입력값 저장·전송·광고 없음"
+        ],
+        "datePublished": "2026-12-21",
+        "dateModified": "2026-12-21",
+        "publisher": {
+          "@type": "Person",
+          "name": "tlschs10038",
+          "url": "https://github.com/tlschs10038"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tlschs10038.github.io/salary-lens/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "실수령액은 어떻게 계산하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "세전 연봉에서 4대보험 근로자 부담금(국민연금 4.75%, 건강보험 3.595%, 장기요양보험료=건강보험료×13.14%, 고용보험 0.9%)과 소득세·지방소득세를 뺀 간이 추정값입니다. 2026년 귀속 근로소득공제, 기본세율(6~45%), 근로소득세액공제를 반영했고 본인 기본공제 150만 원과 표준세액공제 13만 원만 가정했습니다. 월 실수령액으로 입력하면 이 계산을 역산해 세전 연봉을 추정합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "초당 급여와 '근무일'은 어떤 기준인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "초당 급여(초급)는 한 해 실수령액을 한 해 근무시간(주당 근무시간 × 52주 × 3,600초)으로 나눈 값입니다. 예를 들어 세전 3,600만 원·주 40시간이면 연 2,080시간, 초당 약 4.20원입니다. 시간 번역에서 '1일'은 주당 근무시간을 5일로 나눈 하루 근무시간(주 40시간이면 8시간)을 뜻하며, 점심시간과 유급휴가는 따로 구분하지 않았습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "복리와 자유일수는 어떻게 계산하나요? 투자 조언인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "투자 권유가 아닙니다. 매일 같은 금액을 매달 납입한다고 보고(월 납입액 = 하루 금액 × 365 ÷ 12) 연 수익률을 월 복리로 단순 적용한 수학적 참고값이며, 세금·수수료·물가 상승률은 반영하지 않았습니다. '자유일수'는 그 금액을 지금의 하루 생활비(월 실수령액 × 12 ÷ 365)로 나눈 값으로, 수입이 그대로 유지된다는 가정에 기반합니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "연봉 +500만 원 인상의 세후 체감액은 얼마나 정확한가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "간이 추정입니다. 늘어난 연봉에도 같은 4대보험 요율과 세율 구간을 적용했고, 국민연금 기준소득월액 상한(659만 원)과 건강보험료 월 상한은 반영했습니다. 실제 인상액은 비과세 식대, 부양가족 수, 연금계좌·의료비·월세 세액공제, 회사 정산 방식에 따라 달라질 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "입력한 연봉이 서버로 전송되거나 어딘가에 저장되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "아니요. 모든 계산은 지금 열린 브라우저 탭의 메모리에서만 실행됩니다. localStorage, sessionStorage, 쿠키를 사용하지 않으며 광고·분석·외부 스크립트도 싣지 않습니다. 새로고침하거나 탭을 닫으면 입력값은 바로 사라집니다. 공유용 문장을 복사할 때도 브라우저의 클립보드에만 담깁니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "왜 월급명세서의 실수령액과 조금 다른가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "이 계산기는 연봉만으로 알 수 있는 최소한의 정보만 씁니다. 식대 등 비과세 소득, 부양가족 수, 자녀·연금계좌·의료비·월세 세액공제, 상여·성과급, 건보료 정산 시점에 따라 실제 공제액은 달라집니다. 정확한 금액은 급여명세서, 국세청 홈택스 연말정산 간소화, 국민연금·건강보험공단 조회로 확인하세요."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-head">
+    <div class="head-inner">
+      <a class="brand" href="./" aria-label="Salary Lens 홈">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-word">SALARY LENS</span>
+        <span class="brand-sub">내 연봉은 몇 초?</span>
+      </a>
+      <nav class="head-nav" aria-label="주요 섹션">
+        <a href="#lens-2">시간 번역</a>
+        <a href="#lens-3">습관 복리</a>
+        <a href="#lens-4">연봉 인상</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <p class="privacy-chip" title="입력값은 브라우저 메모리에만 머뭅니다">
+        <span class="chip-dot" aria-hidden="true"></span>저장 0 · 전송 0
+      </p>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================================================== HERO / 01 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-num">01</span> SALARY LENS · 연봉을 시간으로 읽는 계산기</p>
+        <h1 id="hero-title">내 연봉은<br><span class="h1-em">몇 초</span>?</h1>
+        <p class="dek">5,500원짜리 커피 한 잔, 당신의 하루에서 <strong>몇 분</strong>을 가져갔을까.<br>연봉을 넣고, 모든 가격을 당신의 근무 시간으로 번역해 보세요.</p>
+
+        <div class="salary-panel" id="salaryPanel">
+          <div class="segmented" role="group" aria-label="입력 방식 선택">
+            <button type="button" class="seg-btn" id="modeGross" aria-pressed="true">세전 연봉으로</button>
+            <button type="button" class="seg-btn" id="modeNet" aria-pressed="false">월 실수령액으로</button>
+          </div>
+
+          <div class="money-field" id="grossField">
+            <label for="grossInput" class="field-label">세전 연봉 <span class="label-en">ANNUAL GROSS</span></label>
+            <div class="money-input-row">
+              <span class="money-symbol" aria-hidden="true">₩</span>
+              <input id="grossInput" class="money-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="17" value="36,000,000" aria-describedby="salaryHelper" enterkeyhint="done">
+              <span class="money-unit">원 / 년</span>
+            </div>
+          </div>
+
+          <div class="money-field is-hidden" id="netField">
+            <label for="netInput" class="field-label">월 실수령액 <span class="label-en">MONTHLY NET</span></label>
+            <div class="money-input-row">
+              <span class="money-symbol" aria-hidden="true">₩</span>
+              <input id="netInput" class="money-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="14" value="2,620,000" aria-describedby="salaryHelper" enterkeyhint="done">
+              <span class="money-unit">원 / 월</span>
+            </div>
+          </div>
+
+          <p class="salary-helper" id="salaryHelper" aria-live="polite">월 실수령 약 <strong>₩2,621,693</strong> · 4대보험·세금 간이 추정</p>
+
+          <div class="preset-block">
+            <p class="mini-label" id="presetLabel">한 번에 채우기</p>
+            <div class="preset-row" id="presetRow" role="group" aria-labelledby="presetLabel">
+              <button type="button" class="preset" data-preset="intern" aria-pressed="false">
+                <b>인턴 · 알바</b><span>연 2,600만 · 주 30h</span>
+              </button>
+              <button type="button" class="preset" data-preset="starter" aria-pressed="true">
+                <b>사회초년생</b><span>연 3,600만 · 주 40h</span>
+              </button>
+              <button type="button" class="preset" data-preset="mid" aria-pressed="false">
+                <b>5년차 직장인</b><span>연 5,500만 · 주 40h</span>
+              </button>
+              <button type="button" class="preset" data-preset="senior" aria-pressed="false">
+                <b>시니어</b><span>연 1억 · 주 40h</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hours-block">
+            <div class="hours-head">
+              <label for="weeklyHours" class="field-label">주당 근무시간</label>
+              <output class="hours-output" id="weeklyOut" for="weeklyHours">40시간</output>
+            </div>
+            <input type="range" id="weeklyHours" class="range" min="10" max="80" step="1" value="40" aria-describedby="weeklyHelper">
+            <div class="range-scale" aria-hidden="true">
+              <span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span>
+            </div>
+            <p class="field-hint" id="weeklyHelper">하루 <b id="workdayOut">8</b>시간 · 연 <b id="annualHoursOut">2,080</b>시간 기준</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lens-panel" aria-label="실시간 노동 카운터">
+        <div class="panel-head">
+          <span class="live-tag"><span class="live-dot" aria-hidden="true"></span>LIVE · 노동 카운터</span>
+          <span class="panel-state" id="counterState">가동 중</span>
+        </div>
+        <div class="counter-meta">
+          <span>이 화면을 연 뒤 흐른 시간</span>
+          <span class="elapsed" id="elapsed" aria-hidden="true">00:00:00</span>
+        </div>
+        <div class="counter-money" aria-hidden="true">₩ <span id="counterAmount">0</span></div>
+        <p class="counter-sub">지금 이 속도로 <b id="counterPerSecInline">₩4.20</b>씩 쌓이는 중</p>
+        <p class="sr-only" id="rateSr" aria-live="off">초당 실수령액이 실시간으로 쌓입니다. 숫자는 화면에만 표시되고 반복 낭독하지 않습니다.</p>
+
+        <div class="cup-meter" aria-hidden="true">
+          <div class="cup-head"><span>다음 커피 한 잔 <i>(5,500원)</i></span><span><b id="cupPct">0%</b> · 지금까지 <b id="cupCount">0잔</b></span></div>
+          <div class="cup-track"><i id="cupFill"></i></div>
+          <p class="cup-note">쌓인 돈 <b id="cupTotal">₩0</b> = 커피 <b id="cupCups">0.00잔</b><span> · 한 잔까지 <b id="cupEta">21분 49초</b></span></p>
+        </div>
+
+        <ul class="panel-conversions" aria-hidden="true">
+          <li><span>커피 5,500원</span><b id="pcCoffee">21분 49초</b></li>
+          <li><span>배달음식 22,000원</span><b id="pcDelivery">1시간 27분</b></li>
+          <li><span>스마트폰 150만 원</span><b id="pcPhone">12일 3시간</b></li>
+        </ul>
+
+        <dl class="rate-grid">
+          <div><dt>초당</dt><dd id="rateSec">₩4.20</dd></div>
+          <div><dt>분당</dt><dd id="rateMin">₩252</dd></div>
+          <div><dt>시간당</dt><dd id="rateHour">₩15,125</dd></div>
+          <div><dt>하루 <span id="rateDayHours">8h</span></dt><dd id="rateDay">₩121,001</dd></div>
+        </dl>
+
+        <div class="panel-foot">
+          <p class="coffee-eta">커피 한 잔 <span>(5,500원)</span>까지 <b id="coffeeEta">21분 49초</b></p>
+          <div class="counter-controls">
+            <button type="button" class="panel-btn" id="toggleCounter" aria-pressed="false">일시정지</button>
+            <button type="button" class="panel-btn" id="resetCounter">초기화</button>
+          </div>
+        </div>
+        <span class="panel-watermark" aria-hidden="true">₩</span>
+      </aside>
+    </section>
+
+    <!-- ticker -->
+    <div class="ticker" aria-label="현재 환산 속도 요약">
+      <div class="ticker-inner">
+        <span class="tk"><i>초당</i><b id="tkSec">₩4.20</b></span>
+        <span class="tk"><i>분당</i><b id="tkMin">₩252</b></span>
+        <span class="tk"><i>시간당</i><b id="tkHour">₩15,125</b></span>
+        <span class="tk"><i>하루</i><b id="tkDay">₩121,001</b></span>
+        <span class="tk tk-accent"><i>커피 5,500원</i><b id="tkCoffee">21분 49초</b></span>
+        <span class="tk"><i>월 실수령</i><b id="tkNet">₩2,621,693</b></span>
+        <span class="tk"><i>스마트폰 150만</i><b id="tkPhone">12일 3시간</b></span>
+      </div>
+    </div>
+
+    <!-- ===================================================== 02 PRICE → TIME -->
+    <section class="lens" id="lens-2" aria-labelledby="lens2-title">
+      <header class="lens-head">
+        <span class="lens-no" aria-hidden="true">02</span>
+        <div class="lens-title">
+          <p class="kicker">PRICE → TIME</p>
+          <h2 id="lens2-title">가격을, 내 시간으로 바꿔 보기</h2>
+        </div>
+        <p class="ctx-chip" id="ctx2">세전 3,600만 · 주 40시간</p>
+      </header>
+      <p class="lens-lede">같은 5,500원도 연봉에 따라 다른 무게입니다. 지금 내 근무 시간으로 환산하면 이렇습니다.</p>
+
+      <ol class="price-list" id="priceList">
+        <li class="price-row" data-price="5500">
+          <div class="price-name">커피<span class="price-note">카페 아메리카노 한 잔</span></div>
+          <div class="price-price">5,500원</div>
+          <div class="price-time"><strong data-time>—</strong><span class="price-hours" data-hours>—</span></div>
+          <div class="price-bar" aria-hidden="true"><i data-bar></i></div>
+        </li>
+        <li class="price-row" data-price="22000">
+          <div class="price-name">배달음식<span class="price-note">배달 앱 한 끼 + 배달비</span></div>
+          <div class="price-price">22,000원</div>
+          <div class="price-time"><strong data-time>—</strong><span class="price-hours" data-hours>—</span></div>
+          <div class="price-bar" aria-hidden="true"><i data-bar></i></div>
+        </li>
+        <li class="price-row" data-price="17000">
+          <div class="price-name">OTT 구독<span class="price-note">월 구독료 한 달</span></div>
+          <div class="price-price">17,000원</div>
+          <div class="price-time"><strong data-time>—</strong><span class="price-hours" data-hours>—</span></div>
+          <div class="price-bar" aria-hidden="true"><i data-bar></i></div>
+        </li>
+        <li class="price-row" data-price="700000">
+          <div class="price-name">월세<span class="price-note">원룸 월세 한 달</span></div>
+          <div class="price-price">700,000원</div>
+          <div class="price-time"><strong data-time>—</strong><span class="price-hours" data-hours>—</span></div>
+          <div class="price-bar" aria-hidden="true"><i data-bar></i></div>
+        </li>
+        <li class="price-row" data-price="1500000">
+          <div class="price-name">스마트폰<span class="price-note">플래그십 256GB 한 대</span></div>
+          <div class="price-price">1,500,000원</div>
+          <div class="price-time"><strong data-time>—</strong><span class="price-hours" data-hours>—</span></div>
+          <div class="price-bar" aria-hidden="true"><i data-bar></i></div>
+        </li>
+        <li class="price-row" data-price="2500000">
+          <div class="price-name">해외여행<span class="price-note">동남아 5박 7일 항공+숙박</span></div>
+          <div class="price-price">2,500,000원</div>
+          <div class="price-time"><strong data-time>—</strong><span class="price-hours" data-hours>—</span></div>
+          <div class="price-bar" aria-hidden="true"><i data-bar></i></div>
+        </li>
+        <li class="price-row price-row-custom">
+          <label class="price-name" for="customAmount">직접 입력<span class="price-note">예: 12만 원짜리 외식</span></label>
+          <div class="price-price price-input-cell">
+            <span class="mini-won" aria-hidden="true">₩</span>
+            <input id="customAmount" class="custom-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="17" value="120,000" aria-describedby="customHours">
+            <span class="sr-only">원</span>
+          </div>
+          <div class="price-time"><strong id="customTime">—</strong><span class="price-hours" id="customHours">—</span></div>
+          <div class="price-bar" aria-hidden="true"><i id="customBar"></i></div>
+        </li>
+      </ol>
+      <p class="table-note" id="dayUnitNote">1일 = 근무 8시간 기준 (주당 근무시간 ÷ 5일) · 점심시간과 유급휴가는 구분하지 않았습니다.</p>
+    </section>
+
+    <!-- ===================================================== 03 HABIT -->
+    <section class="lens lens-habit" id="lens-3" aria-labelledby="lens3-title">
+      <header class="lens-head">
+        <span class="lens-no" aria-hidden="true">03</span>
+        <div class="lens-title">
+          <p class="kicker">5-YEAR HABIT</p>
+          <h2 id="lens3-title">매일 쓰는 돈, 5년 뒤엔?</h2>
+        </div>
+        <p class="ctx-chip" id="ctx3">월 실수령 ₩2,621,693 기준</p>
+      </header>
+
+      <div class="habit-grid">
+        <div class="habit-controls">
+          <div class="money-field">
+            <label for="dailySpend" class="field-label">매일 쓰는 금액 <span class="label-en">DAILY</span></label>
+            <div class="money-input-row money-input-row-sm">
+              <span class="money-symbol" aria-hidden="true">₩</span>
+              <input id="dailySpend" class="money-input" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="12" value="5,500">
+              <span class="money-unit">원 / 일</span>
+            </div>
+          </div>
+
+          <div class="rate-block">
+            <div class="hours-head">
+              <label for="rateRange" class="field-label">연 수익률 <span class="label-en">RETURN</span></label>
+              <output class="rate-output" id="rateOut" for="rateRange">5.0%</output>
+            </div>
+            <input type="range" id="rateRange" class="range" min="0" max="10" step="0.5" value="5">
+            <div class="range-scale range-scale-5" aria-hidden="true">
+              <span>0%</span><span>2.5%</span><span>5%</span><span>7.5%</span><span>10%</span>
+            </div>
+          </div>
+
+          <div class="assumption-box">
+            <p class="mini-label">계산 가정</p>
+            <p>매일 같은 금액을 매달 납입한다고 보고(월 납입액 = 하루 금액 × 365 ÷ 12) 연 수익률을 월 복리로 단순 적용합니다. 세금·수수료·물가 상승률은 반영하지 않았습니다.</p>
+            <p class="assumption-warn"><strong>투자 권유가 아닙니다.</strong> 수학적 참고 계산입니다.</p>
+          </div>
+        </div>
+
+        <div class="habit-results">
+          <div class="habit-stats">
+            <article class="habit-stat">
+              <p class="stat-label"><span>5년 후</span><span class="stat-tag">60개월</span></p>
+              <p class="stat-big" id="habit5Value">—</p>
+              <p class="stat-exact" id="habit5Exact">—</p>
+              <dl class="stat-break">
+                <div><dt><i class="swatch swatch-principal" aria-hidden="true"></i>원금</dt><dd id="habit5Principal">—</dd></div>
+                <div><dt><i class="swatch swatch-growth" aria-hidden="true"></i>복리 수익</dt><dd id="habit5Growth">—</dd></div>
+              </dl>
+            </article>
+            <article class="habit-stat">
+              <p class="stat-label"><span>10년 후</span><span class="stat-tag">120개월</span></p>
+              <p class="stat-big" id="habit10Value">—</p>
+              <p class="stat-exact" id="habit10Exact">—</p>
+              <dl class="stat-break">
+                <div><dt><i class="swatch swatch-principal" aria-hidden="true"></i>원금</dt><dd id="habit10Principal">—</dd></div>
+                <div><dt><i class="swatch swatch-growth" aria-hidden="true"></i>복리 수익</dt><dd id="habit10Growth">—</dd></div>
+              </dl>
+            </article>
+          </div>
+
+          <figure class="habit-chart-wrap">
+            <figcaption class="chart-cap"><span>해마다 쌓이는 금액</span><span class="chart-legend"><i class="swatch swatch-principal" aria-hidden="true"></i>원금 <i class="swatch swatch-growth" aria-hidden="true"></i>복리 수익</span></figcaption>
+            <div class="habit-chart" id="habitChart" role="img" aria-label="연도별 원금과 복리 수익 막대그래프">—</div>
+          </figure>
+        </div>
+
+        <div class="free-band">
+          <div class="free-copy">
+            <p class="kicker kicker-light">FREE DAYS</p>
+            <h3>일 안 해도 되는 날</h3>
+            <p>그 돈이 있으면 지금 월 실수령액 기준으로 <strong>일하지 않고 버틸 수 있는 날</strong>입니다. 하루 생활비 = 월 실수령 × 12 ÷ 365로 계산했습니다.</p>
+          </div>
+          <div class="free-stats">
+            <div class="free-stat">
+              <p class="free-label">5년 뒤</p>
+              <p class="free-value"><span id="free5">—</span><em>일</em></p>
+              <p class="free-sub" id="free5Months">—</p>
+            </div>
+            <div class="free-stat">
+              <p class="free-label">10년 뒤</p>
+              <p class="free-value"><span id="free10">—</span><em>일</em></p>
+              <p class="free-sub" id="free10Months">—</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== 04 RAISE -->
+    <section class="lens" id="lens-4" aria-labelledby="lens4-title">
+      <header class="lens-head">
+        <span class="lens-no" aria-hidden="true">04</span>
+        <div class="lens-title">
+          <p class="kicker">RAISE, NET</p>
+          <h2 id="lens4-title">연봉 +500만 원, 손에 남는 건?</h2>
+        </div>
+        <p class="ctx-chip" id="ctx4">세전 3,600만 → 4,100만</p>
+      </header>
+
+      <p class="raise-lede" id="raiseLede">
+        연봉 <b id="raiseFrom">3,600만 원</b>에서 <b>+500만 원</b>이 오르면, 매달 통장에 더 들어오는 돈은 <em id="raiseMonthlyLead">+₩320,795</em>입니다.
+      </p>
+
+      <div class="raise-cards">
+        <article class="raise-card">
+          <p class="stat-label"><span>명목 인상</span><span class="stat-tag">세전</span></p>
+          <p class="raise-big" id="raiseNominal">+5,000,000원</p>
+          <p class="raise-sub">연 기준 · 월 <b id="raiseNominalMonthly">+416,667원</b></p>
+        </article>
+        <article class="raise-card raise-card-key">
+          <p class="stat-label"><span>세후 체감</span><span class="stat-tag">월</span></p>
+          <p class="raise-big" id="raiseNetMonthly">+₩320,795</p>
+          <p class="raise-sub">연 <b id="raiseNetAnnual">+₩3,849,541</b></p>
+        </article>
+        <article class="raise-card">
+          <p class="stat-label"><span>하루 체감</span><span class="stat-tag">365일</span></p>
+          <p class="raise-big" id="raiseNetDaily">+₩10,547</p>
+          <p class="raise-sub">실체감률 <b id="raiseRetained">77.0%</b></p>
+        </article>
+      </div>
+
+      <div class="raise-detail">
+        <div class="table-wrap">
+          <table class="raise-table">
+            <caption class="sr-only">연봉 인상 전후 세전·세후 비교표</caption>
+            <thead>
+              <tr><th scope="col">항목</th><th scope="col">현재</th><th scope="col">+500만 후</th><th scope="col">차이</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">세전 연봉</th>
+                <td id="rGrossBefore">—</td><td id="rGrossAfter">—</td><td class="diff" id="rGrossDiff">—</td>
+              </tr>
+              <tr>
+                <th scope="row">4대보험 (근로자)</th>
+                <td id="rInsBefore">—</td><td id="rInsAfter">—</td><td class="diff" id="rInsDiff">—</td>
+              </tr>
+              <tr>
+                <th scope="row">소득세 + 지방소득세</th>
+                <td id="rTaxBefore">—</td><td id="rTaxAfter">—</td><td class="diff" id="rTaxDiff">—</td>
+              </tr>
+              <tr class="row-strong">
+                <th scope="row">연 실수령액</th>
+                <td id="rNetBefore">—</td><td id="rNetAfter">—</td><td class="diff" id="rNetDiff">—</td>
+              </tr>
+              <tr class="row-strong">
+                <th scope="row">월 실수령액</th>
+                <td id="rNetMBefore">—</td><td id="rNetMAfter">—</td><td class="diff" id="rNetMDiff">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="retain-box">
+          <p class="stat-label"><span>인상분 500만 원의 행방</span><span class="stat-tag">세후 기준</span></p>
+          <p class="retain-big"><span id="raiseRetained2">77.0%</span><small>만 손에 남습니다</small></p>
+          <div class="retain-bar" aria-hidden="true">
+            <i class="retain-net" id="raiseNetBar"></i>
+            <i class="retain-cut" id="raiseTaxBar"></i>
+          </div>
+          <dl class="retain-legend">
+            <div><dt><i class="swatch swatch-growth" aria-hidden="true"></i>손에 남는 몫</dt><dd id="raiseNetAmount">—</dd></div>
+            <div><dt><i class="swatch swatch-accent" aria-hidden="true"></i>세금 · 4대보험 증가</dt><dd id="raiseTaxAmount">—</dd></div>
+          </dl>
+          <p class="retain-note">늘어난 연봉에도 같은 요율과 세율 구간을 적용한 간이 추정입니다. 2026년 귀속 근로소득·4대보험 요율 기준이며, 비과세·부양가족·각종 세액공제에 따라 실제와 달라질 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== SHARE -->
+    <section class="share" id="share" aria-labelledby="share-title">
+      <div class="share-copy">
+        <p class="kicker">ONE LINE</p>
+        <h2 id="share-title">이 숫자, 한 줄로 남기기</h2>
+        <p>내 결과를 한 줄 텍스트로 복사해 메모장이나 단체 대화방에 붙여 넣어 보세요. 서버에는 아무것도 저장·전송되지 않고, 복사한 문장은 지금 브라우저의 클립보드에만 담깁니다.</p>
+      </div>
+      <div class="share-box">
+        <p class="share-preview" id="sharePreview" tabindex="0">—</p>
+        <div class="share-actions">
+          <button type="button" class="copy-btn" id="copyShare">결과 한 줄 복사</button>
+          <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq-intro">
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">숫자가 나온 이유</h2>
+        <p>이 사이트의 계산이 무엇을 전제하는지, 무엇을 모르는지 분명히 적어 두었습니다.</p>
+        <a class="inline-link" href="#salaryPanel">내 연봉 다시 입력하기 ↑</a>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>실수령액은 어떻게 계산하나요?</summary>
+          <p>세전 연봉에서 4대보험 근로자 부담금(국민연금 4.75%, 건강보험 3.595%, 장기요양보험료=건강보험료×13.14%, 고용보험 0.9%)과 소득세·지방소득세를 뺀 간이 추정값입니다. 2026년 귀속 근로소득공제, 기본세율(6~45%), 근로소득세액공제를 반영했고 본인 기본공제 150만 원과 표준세액공제 13만 원만 가정했습니다. 월 실수령액으로 입력하면 이 계산을 역산해 세전 연봉을 추정합니다.</p>
+        </details>
+        <details>
+          <summary>초당 급여와 ‘근무일’은 어떤 기준인가요?</summary>
+          <p>초당 급여(초급)는 한 해 실수령액을 한 해 근무시간(주당 근무시간 × 52주 × 3,600초)으로 나눈 값입니다. 예를 들어 세전 3,600만 원·주 40시간이면 연 2,080시간, 초당 약 4.20원입니다. 시간 번역에서 ‘1일’은 주당 근무시간을 5일로 나눈 하루 근무시간(주 40시간이면 8시간)을 뜻하며, 점심시간과 유급휴가는 따로 구분하지 않았습니다.</p>
+        </details>
+        <details>
+          <summary>복리와 자유일수는 어떻게 계산하나요? 투자 조언인가요?</summary>
+          <p>투자 권유가 아닙니다. 매일 같은 금액을 매달 납입한다고 보고(월 납입액 = 하루 금액 × 365 ÷ 12) 연 수익률을 월 복리로 단순 적용한 수학적 참고값이며, 세금·수수료·물가 상승률은 반영하지 않았습니다. ‘자유일수’는 그 금액을 지금의 하루 생활비(월 실수령액 × 12 ÷ 365)로 나눈 값으로, 수입이 그대로 유지된다는 가정에 기반합니다.</p>
+        </details>
+        <details>
+          <summary>연봉 +500만 원 인상의 세후 체감액은 얼마나 정확한가요?</summary>
+          <p>간이 추정입니다. 늘어난 연봉에도 같은 4대보험 요율과 세율 구간을 적용했고, 국민연금 기준소득월액 상한(659만 원)과 건강보험료 월 상한은 반영했습니다. 실제 인상액은 비과세 식대, 부양가족 수, 연금계좌·의료비·월세 세액공제, 회사 정산 방식에 따라 달라질 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>입력한 연봉이 서버로 전송되거나 어딘가에 저장되나요?</summary>
+          <p>아니요. 모든 계산은 지금 열린 브라우저 탭의 메모리에서만 실행됩니다. localStorage, sessionStorage, 쿠키를 사용하지 않으며 광고·분석·외부 스크립트도 싣지 않습니다. 새로고침하거나 탭을 닫으면 입력값은 바로 사라집니다. 공유용 문장을 복사할 때도 브라우저의 클립보드에만 담깁니다.</p>
+        </details>
+        <details>
+          <summary>왜 월급명세서의 실수령액과 조금 다른가요?</summary>
+          <p>이 계산기는 연봉만으로 알 수 있는 최소한의 정보만 씁니다. 식대 등 비과세 소득, 부양가족 수, 자녀·연금계좌·의료비·월세 세액공제, 상여·성과급, 건보료 정산 시점에 따라 실제 공제액은 달라집니다. 정확한 금액은 급여명세서, 국세청 홈택스 연말정산 간소화, 국민연금·건강보험공단 조회로 확인하세요.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================================================== STATEMENT -->
+    <section class="statement" aria-label="데이터 처리 원칙">
+      <p class="statement-big">저장 없음. 전송 없음. 광고 없음.</p>
+      <p class="statement-sub">입력한 연봉은 이 탭의 메모리에만 머뭅니다. 새로고침하면 사라집니다. 쿠키도, localStorage도, 분석 스크립트도 쓰지 않습니다.</p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="foot-inner">
+      <div class="foot-brand">
+        <p class="foot-logo"><span class="brand-mark" aria-hidden="true"></span>SALARY LENS</p>
+        <p class="foot-tag">연봉을 시간과 가격으로 번역하는 계산기.<br>간이 참고용이며 실제 세후 금액·투자 수익과 다를 수 있습니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="관련 도구">
+        <p class="mini-label">함께 쓰는 도구</p>
+        <a href="https://tlschs10038.github.io/calc/salary-net/" rel="noopener">연봉 실수령액 계산기 (2027 기준)</a>
+        <a href="https://tlschs10038.github.io/calc/" rel="noopener">생활 계산기·도구 모음</a>
+        <a href="https://tlschs10038.github.io/" rel="noopener">tlschs10038 도구 홈</a>
+      </nav>
+      <nav class="foot-links" aria-label="사이트 정보">
+        <p class="mini-label">사이트</p>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="https://github.com/tlschs10038/salary-lens" rel="noopener">GitHub 저장소</a>
+        <a href="#main">맨 위로 ↑</a>
+      </nav>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Salary Lens · 입력값 저장 0 · 외부 전송 0</span>
+      <span>2026년 귀속 근로소득·4대보험 요율 기준 간이 추정</span>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">이 계산기는 JavaScript로 동작합니다. 브라우저 설정에서 JavaScript를 켜고 새로고침해 주세요.</p>
+  </noscript>
+
+  <script src="assets/js/engine.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
