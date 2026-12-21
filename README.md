@@ -89,7 +89,19 @@ node --test tests/*.test.js
 ```
 
 - `tests/engine.test.js` — 세율표·근로소득공제·근로소득세액공제·실수령액(3,000/3,600/5,000만)·4대보험 상하한·경계값(0/음수/NaN/100억)·역산·시급/초급/일급·시간 포맷·복리·자유일수·연봉 인상 비교·포맷터·공유 문장·프리셋 4종 등 **27개**
-- `tests/site.test.js` — 필수 파일, OG 이미지 규격, SEO 메타, JSON-LD↔FAQ 일치, 접근성 구조, id 정합성, 외부 요청 0, 광고·저장 API 미사용, 면책 문구 등 **12개**
+- `tests/site.test.js` — 필수 파일, OG 이미지 규격, SEO 메타, JSON-LD↔FAQ 일치, 접근성 구조, id 정합성, 외부 요청 0, 광고·저장 API 미사용, 면책 문구, CSS 반응형 등 **13개**
+
+## 검증 결과 (2026-12-21)
+
+- **단위·정적 테스트**: `node --test tests/*.test.js` **40/40 통과** (engine 27 + site 13)
+- **라이브 배포**: https://tlschs10038.github.io/salary-lens/ HTTP 200, GitHub Pages `built` (`main` / root, HTTPS 적용)
+- **주요 자산 12종 HTTP 200** 및 라이브 파일 SHA-256이 커밋 내용과 일치 (`index.html`, `privacy.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `llms.txt`, CSS, JS 2종, OG PNG, 글꼴 woff2, OFL)
+- **Puppeteer 라이브 QA 43/43 통과**
+  - PC 1280×900: 콘솔 오류 0 · 페이지 오류 0 · 요청 실패 0 · 외부 요청 0 · 가로 넘침 0 (`scrollWidth 1280`) · `<32px` 터치 타깃 0
+  - 모바일 390×844: 콘솔 오류 0 · 가로 넘침 0 (`scrollWidth 390`) · `<32px` 터치 타깃 0
+  - `privacy.html` PC/모바일: 넘침 0 · `<32px` 터치 타깃 0 · 오류 0
+  - 기능: 기본값(초당 ₩4.20 · 커피 21분 49초 · 5년 1,138만 원 · 자유 132일 · 월 세후 +₩320,795 · 실체감률 77.0%), 실시간 카운터 증가·일시정지·재개·초기화, 커피 진행 미터, 프리셋 4종, 주 20시간 조정, 월 실수령 300만 → 세전 4,190만 역산, 직접 입력, 수익률 0%, FAQ, 클립보드 복사, 0원·1조 원 경계값
+- QA 산출물: `work/creative-apps-20261221/_qa-salary-lens/` (`report.json`, `live-report.json`, PC/모바일 스크린샷)
 
 ## 라이선스
 
