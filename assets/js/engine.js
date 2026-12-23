@@ -23,6 +23,7 @@
     pensionBaseMax: 6590000, // 기준소득월액 상한 (2026.7~2027.6)
     healthRate: 0.03595, // 건강보험 총 7.19% 중 근로자 3.595%
     healthMonthlyCap: 4591740, // 근로자 건강보험료 월 상한 (총액 9,183,480원의 50%)
+    healthMonthlyMin: 10080, // 근로자 건강보험료 월 하한 (2026년 보수월액보험료 하한 20,160원의 50%; 월 보수 약 28만 원 미만)
     ltcRatio: 0.9448 / 7.19, // 장기요양보험료 = 건강보험료 × 0.9448 / 7.19
     employmentRate: 0.009, // 고용보험 실업급여분 1.8% 중 근로자 0.9%
     // 소득세 (2026년 귀속)
@@ -108,11 +109,23 @@
     if (v < 10000) return formatInt(v) + '원';
     if (v < 100000000) {
       var man = Math.round(v / 10000);
-      return formatInt(man) + '만 원';
+      if (man < 10000) return formatInt(man) + '만 원';
+      return '1억 원';
     }
-    var eok = Math.floor(v / 100000000);
-    var restMan = Math.floor((v % 100000000) / 10000);
-    return String(eok) + '억' + (restMan > 0 ? ' ' + formatInt(restMan) + '만 원' : ' 원');
+    if (v < 1e12) {
+      var eok = Math.floor(v / 100000000);
+      var restMan = Math.floor((v % 100000000) / 10000);
+      return formatInt(eok) + '억' + (restMan > 0 ? ' ' + formatInt(restMan) + '만 원' : ' 원');
+    }
+    var jo = Math.floor(v / 1e12);
+    var restEok = Math.floor((v % 1e12) / 100000000);
+    var restMan2 = Math.floor((v % 100000000) / 10000);
+    return (
+      formatInt(jo) +
+      '조' +
+      (restEok > 0 ? ' ' + formatInt(restEok) + '억' : '') +
+      (restMan2 > 0 ? ' ' + formatInt(restMan2) + '만 원' : ' 원')
+    );
   }
 
   function parseAmount(text) {
@@ -220,8 +233,8 @@
     var pensionBase = clamp(floor1000(monthlyGross), R.pensionBaseMin, R.pensionBaseMax);
     var pensionMonthly = floor10(pensionBase * R.pensionRate);
 
-    // 건강보험: 보수월액 × 3.595% (월 상한 적용)
-    var healthMonthly = Math.min(floor10(monthlyGross * R.healthRate), R.healthMonthlyCap);
+    // 건강보험: 보수월액 × 3.595% (월 상한·하한 적용)
+    var healthMonthly = Math.min(Math.max(floor10(monthlyGross * R.healthRate), R.healthMonthlyMin), R.healthMonthlyCap);
 
     // 장기요양: 근로자 건강보험료 × 0.9448 / 7.19
     var ltcMonthly = floor10(healthMonthly * R.ltcRatio);

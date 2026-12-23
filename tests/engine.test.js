@@ -373,6 +373,21 @@ test('숫자·금액 포맷', () => {
   assert.equal(E.formatManwon(11376850), '1,138만 원');
   assert.equal(E.formatManwon(150000000), '1억 5,000만 원');
   assert.equal(E.formatManwon(100000000), '1억 원');
+  // 9,999만 원 반올림이 '10,000만 원'이 되지 않고 '1억 원'으로 올라간다.
+  assert.equal(E.formatManwon(99999999), '1억 원');
+  assert.equal(E.formatManwon(99990000), '9,999만 원');
+  assert.equal(E.formatManwon(123456789012), '1,234억 5,678만 원');
+  assert.equal(E.formatManwon(1e12), '1조 원');
+  assert.equal(E.formatManwon(1500000000000), '1조 5,000억 원');
+  assert.equal(E.formatManwon(25000000000000), '25조 원');
+});
+
+test('건강보험료 하한: 월 보수 약 28만 원 미만은 본인 부담 10,080원으로 계산된다', () => {
+  const n = E.estimateNet(3000000); // 월 25만 원 → 계산값 8,980원 < 하한
+  assert.equal(n.deductions.healthMonthly, 10080);
+  assert.equal(n.deductions.ltcMonthly, Math.floor(10080 * (0.9448 / 7.19) / 10 + 1e-9) * 10);
+  const above = E.estimateNet(3600000); // 월 30만 원 → 계산값 10,790원 > 하한
+  assert.equal(above.deductions.healthMonthly, 10780);
 });
 
 test('금액 입력 파싱', () => {
