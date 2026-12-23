@@ -248,8 +248,10 @@
     var earnedDeduction = earnedIncomeDeduction(gross);
     var laborIncome = gross - earnedDeduction;
 
-    // 소득공제: 연금보험료공제(근로자 국민연금) + 본인 기본공제
-    var taxBase = Math.max(0, Math.floor(laborIncome - insuranceAnnual - R.basicDeduction));
+    // 소득공제: 연금보험료공제(근로자 국민연금 연납입액) + 본인 기본공제
+    // (국민건강보험·장기요양·고용보험 근로자 부담은 2012년 이후 소득공제 대상이 아니다.)
+    var pensionAnnual = pensionMonthly * MONTHS_PER_YEAR;
+    var taxBase = Math.max(0, Math.floor(laborIncome - pensionAnnual - R.basicDeduction));
 
     var calculatedTax = progressiveTax(taxBase);
     var earnedCredit = Math.floor(earnedTaxCredit(calculatedTax, gross) + 1e-6);

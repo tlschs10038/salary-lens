@@ -71,14 +71,14 @@ test('실수령액 간이 추정: 세전 3,000만 원', () => {
   assert.equal(n.deductions.insuranceMonthly, 242920);
   assert.equal(n.deductions.insuranceAnnual, 2915040);
   assert.equal(n.earnedIncomeDeduction, 9750000);
-  assert.equal(n.taxBase, 15834960);
-  near(n.calculatedTax, 1115244, 1);
-  near(n.earnedCredit, 613384, 1);
-  near(n.determinedTax, 371860, 1);
-  near(n.localTax, 37186, 1);
-  near(n.totalIncomeTax, 409046, 1);
-  near(n.netAnnual, 26675914, 1);
-  near(n.netMonthly, 2222992.83, 0.5);
+  assert.equal(n.taxBase, 17325000); // 근로소득금액 − 연금보험료공제 1,425,000 − 기본공제 1,500,000
+  near(n.calculatedTax, 1338750, 1);
+  near(n.earnedCredit, 726625, 1);
+  near(n.determinedTax, 482125, 1);
+  near(n.localTax, 48212, 1);
+  near(n.totalIncomeTax, 530337, 1);
+  near(n.netAnnual, 26554623, 1);
+  near(n.netMonthly, 2212885.25, 0.5);
 });
 
 test('실수령액 간이 추정: 세전 3,600만 원 (요율 표 교차 확인)', () => {
@@ -90,14 +90,14 @@ test('실수령액 간이 추정: 세전 3,600만 원 (요율 표 교차 확인)
   assert.equal(n.deductions.employmentMonthly, 27000);
   assert.equal(n.deductions.insuranceMonthly, 291520);
   assert.equal(n.earnedIncomeDeduction, 10650000);
-  assert.equal(n.taxBase, 20351760);
-  near(n.calculatedTax, 1792764, 1);
+  assert.equal(n.taxBase, 22140000);
+  near(n.calculatedTax, 2061000, 1);
   assert.equal(n.earnedCredit, 716000); // 74만 − (3,600만−3,300만)×0.8%
-  near(n.determinedTax, 946764, 1);
-  near(n.totalIncomeTax, 1041440, 1);
-  near(n.netAnnual, 31460320, 1);
-  near(n.netMonthly, 2621693.33, 0.5);
-  assert.ok(n.effectiveDeductionRate > 0.12 && n.effectiveDeductionRate < 0.13);
+  near(n.determinedTax, 1215000, 1);
+  near(n.totalIncomeTax, 1336500, 1);
+  near(n.netAnnual, 31165260, 1);
+  near(n.netMonthly, 2597105, 0.5);
+  assert.ok(n.effectiveDeductionRate > 0.13 && n.effectiveDeductionRate < 0.14);
 });
 
 test('실수령액 간이 추정: 세전 5,000만 원', () => {
@@ -107,12 +107,12 @@ test('실수령액 간이 추정: 세전 5,000만 원', () => {
   assert.equal(n.deductions.ltcMonthly, 19680);
   assert.equal(n.deductions.employmentMonthly, 37500);
   assert.equal(n.earnedIncomeDeduction, 12250000);
-  assert.equal(n.taxBase, 31391800);
-  near(n.calculatedTax, 3448770, 1);
+  assert.equal(n.taxBase, 33875440);
+  near(n.calculatedTax, 3821316, 1);
   assert.equal(n.earnedCredit, 660000);
-  near(n.totalIncomeTax, 2924647, 1);
-  near(n.netAnnual, 42217153, 1);
-  near(n.netMonthly, 3518096.08, 0.5);
+  near(n.totalIncomeTax, 3334447, 1);
+  near(n.netAnnual, 41807353, 1);
+  near(n.netMonthly, 3483946.08, 0.5);
 });
 
 test('4대보험 상한: 국민연금 기준소득월액 659만 원, 건강보험료 월 4,591,740원', () => {
@@ -167,12 +167,12 @@ test('실수령액은 연봉에 대해 단조 증가한다', () => {
 test('월 실수령액 → 세전 연봉 역산', () => {
   assert.equal(E.grossFromNetMonthly(0), 0);
   assert.equal(E.grossFromNetMonthly(-100), 0);
-  for (const target of [1500000, 2000000, 2223000, 2622000, 3000000, 5000000, 8000000]) {
+  for (const target of [1500000, 2000000, 2212900, 2597100, 3000000, 5000000, 8000000]) {
     const gross = E.grossFromNetMonthly(target);
     assert.equal(gross % 10000, 0);
     near(E.estimateNet(gross).netMonthly, target, 3000, `inverse ${target}`);
   }
-  const g = E.grossFromNetMonthly(2223000);
+  const g = E.grossFromNetMonthly(2212900);
   assert.equal(g, 30000000);
 });
 
@@ -187,9 +187,9 @@ test('시급·초급·일급 환산 (세전 3,600만 원, 주 40시간)', () => 
   near(lr.perWorkday, lr.perHour * 8, 1e-9);
   assert.equal(lr.workdayHours, 8);
   assert.equal(lr.annualWorkHours, 2080);
-  near(lr.perSecond, 4.2015, 0.01);
-  near(lr.perHour, 15125.15, 1);
-  near(lr.perWorkday, 121001.23, 1);
+  near(lr.perSecond, 4.1620, 0.01);
+  near(lr.perHour, 14983.30, 1);
+  near(lr.perWorkday, 119866.38, 1);
   near(lr.monthlyNet, E.estimateNet(36000000).netMonthly, 1e-9);
 });
 
@@ -212,7 +212,7 @@ test('주당 근무시간 조정: 시간이 적을수록 초급이 커지고, 0�
 test('금액 → 근무 초 환산과 경계값', () => {
   const lr = E.laborRates(36000000, 40);
   near(E.secondsForAmount(5500, lr.perSecond), 5500 / lr.perSecond, 1e-9);
-  near(E.secondsForAmount(5500, lr.perSecond), 1309.07, 0.1);
+  near(E.secondsForAmount(5500, lr.perSecond), 1321.47, 0.1);
   assert.equal(E.secondsForAmount(0, lr.perSecond), 0);
   assert.equal(E.secondsForAmount(-500, lr.perSecond), 0);
   assert.equal(E.secondsForAmount(5500, 0), 0);
@@ -298,11 +298,11 @@ test('자유일수: 불려진 돈 ÷ 하루 생활비', () => {
   const fv5 = E.futureValue(5500, 5, 5).futureValue;
   const days = E.freeDays(fv5, netMonthly);
   near(days, fv5 / ((netMonthly * 12) / 365), 1e-9);
-  near(days, 131.99, 0.05);
+  near(days, 133.24, 0.05);
   assert.equal(E.freeDays(fv5, 0), 0);
   assert.equal(E.freeDays(0, netMonthly), 0);
   const days10 = E.freeDays(E.futureValue(5500, 5, 10).futureValue, netMonthly);
-  near(days10, 301.39, 0.1);
+  near(days10, 304.24, 0.1);
 });
 
 /* --------------------------------------------------------------- raise */
@@ -319,12 +319,12 @@ test('연봉 +500만 원 인상: 세전 3,600만 → 4,100만 원', () => {
   near(rc.netMonthlyIncrease, rc.netAnnualIncrease / 12, 1e-6);
   near(rc.netDailyIncrease, rc.netAnnualIncrease / 365, 1e-6);
 
-  near(rc.netAnnualIncrease, 3849541, 2);
-  near(rc.netMonthlyIncrease, 320795.08, 0.1);
-  near(rc.netDailyIncrease, 10546.69, 0.1);
-  near(rc.retainedPct, 76.99, 0.02);
+  near(rc.netAnnualIncrease, 3808595, 2);
+  near(rc.netMonthlyIncrease, 317382.92, 0.1);
+  near(rc.netDailyIncrease, 10434.51, 0.1);
+  near(rc.retainedPct, 76.17, 0.02);
   near(rc.insuranceIncrease, 485280, 2);
-  near(rc.taxIncrease, 665179, 2);
+  near(rc.taxIncrease, 706125, 2);
   near(rc.before.netMonthly + rc.netMonthlyIncrease, rc.after.netMonthly, 1e-6);
   assert.ok(rc.netAnnualIncrease > 0 && rc.netAnnualIncrease < rc.nominalAnnual);
 });
@@ -403,10 +403,10 @@ test('공유 한 줄 텍스트: 한 줄·핵심 숫자·URL 포함, 0원도 안�
   const text = E.buildShareText({ gross: 36000000, weeklyHours: 40, dailySpend: 5500, ratePct: 5 });
   assert.ok(!text.includes('\n'));
   assert.ok(text.includes('내 연봉은 몇 초?'));
-  assert.ok(text.includes('₩2,621,693'));
-  assert.ok(text.includes('커피 5,500원 = 21분 49초'));
+  assert.ok(text.includes('₩2,597,105'));
+  assert.ok(text.includes('커피 5,500원 = 22분 1초'));
   assert.ok(text.includes('5년 1,138만 원'));
-  assert.ok(text.includes('자유 132일'));
+  assert.ok(text.includes('자유 133일'));
   assert.ok(text.includes('연봉 +500만'));
   assert.ok(text.includes('tlschs10038.github.io/salary-lens/'));
 
