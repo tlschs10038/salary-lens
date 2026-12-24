@@ -28,7 +28,7 @@
     employmentRate: 0.009, // 고용보험 실업급여분 1.8% 중 근로자 0.9%
     // 소득세 (2026년 귀속)
     basicDeduction: 1500000, // 본인 기본공제 1명
-    standardTaxCredit: 130000, // 표준세액공제
+    standardTaxCredit: 130000, // 표준세액공제 13만 원 (소득세법 제59조의4 제9항; 특별소득공제와 택일)
     earnedCreditRateLow: 0.55, // 산출세액 130만 원 이하 55%
     earnedCreditRateHigh: 0.3, // 130만 원 초과분 30%
     earnedCreditThreshold: 1300000,
@@ -192,9 +192,11 @@
       earnedIncomeDeduction: 0,
       laborIncome: 0,
       taxBase: 0,
+      specialDeduction: 0,
       calculatedTax: 0,
       earnedCredit: 0,
       standardCredit: 0,
+      deductionMode: 'standard',
       determinedTax: 0,
       localTax: 0,
       totalIncomeTax: 0,
@@ -220,7 +222,10 @@
 
   /**
    * 세전 연봉(gross) → 2026년 기준 간이 실수령액.
-   * 가정: 비과세 없음, 본인 1인 기본공제, 표준세액공제만 반영, 매월 균등 지급.
+   * 가정: 비과세 없음, 본인 1인 기본공제, 매월 균등 지급.
+   * 소득세는 다음 두 방식이 택일이므로 산출 세액이 적은 쪽을 쓴다(소득세법 제52조 제1항·제59조의4 제9항).
+   *  - 특별소득공제: 연금보험료공제(제51조의3) + 근로자 부담 건강보험·장기요양·고용보험료 공제, 표준세액공제 없음
+   *  - 표준세액공제: 연금보험료공제(제51조의3) + 표준세액공제 13만 원, 특별소득공제 없음
    */
   function estimateNet(grossInput) {
     var gross = sanitizeAmount(grossInput);
@@ -248,16 +253,45 @@
     var earnedDeduction = earnedIncomeDeduction(gross);
     var laborIncome = gross - earnedDeduction;
 
-    // 소득공제: 연금보험료공제(근로자 국민연금 연납입액) + 본인 기본공제
-    // (국민건강보험·장기요양·고용보험 근로자 부담은 2012년 이후 소득공제 대상이 아니다.)
+    // 소득공제: 본인 기본공제는 두 방식 모두 적용되고,
+    // 국민연금 연금보험료공제(제51조의3)도 두 방식 모두 적용된다.
+    // 근로자 부담 건강보험·장기요양·고용보험료는 특별소득공제(제52조 제1항) 대상이지만
+    // 표준세액공제 13만 원(제59조의4 제9항)과는 택일이라 함께 받을 수 없다.
     var pensionAnnual = pensionMonthly * MONTHS_PER_YEAR;
-    var taxBase = Math.max(0, Math.floor(laborIncome - pensionAnnual - R.basicDeduction));
+    var specialDeductionAnnual = (healthMonthly + ltcMonthly + employmentMonthly) * MONTHS_PER_YEAR;
 
-    var calculatedTax = progressiveTax(taxBase);
-    var earnedCredit = Math.floor(earnedTaxCredit(calculatedTax, gross) + 1e-6);
-    var afterEarnedCredit = Math.max(0, calculatedTax - earnedCredit);
-    var standardCredit = Math.min(R.standardTaxCredit, afterEarnedCredit);
-    var determinedTax = Math.max(0, afterEarnedCredit - standardCredit);
+    function taxBranch(insuranceDeduction, standardCreditAllowance, mode) {
+      var deductions = Math.min(laborIncome, R.basicDeduction + insuranceDeduction);
+      var branchTaxBase = Math.max(0, Math.floor(laborIncome - deductions));
+      var branchCalculatedTax = progressiveTax(branchTaxBase);
+      var branchEarnedCredit = Math.floor(earnedTaxCredit(branchCalculatedTax, gross) + 1e-6);
+      var afterEarnedCredit = Math.max(0, branchCalculatedTax - branchEarnedCredit);
+      var branchStandardCredit = Math.min(standardCreditAllowance, afterEarnedCredit);
+      var branchDeterminedTax = Math.max(0, afterEarnedCredit - branchStandardCredit);
+      return {
+        mode: mode,
+        taxBase: branchTaxBase,
+        calculatedTax: branchCalculatedTax,
+        earnedCredit: branchEarnedCredit,
+        standardCredit: branchStandardCredit,
+        determinedTax: branchDeterminedTax
+      };
+    }
+
+    // 특별소득공제 분기: 연금보험료공제 + 건강·장기요양·고용보험료 공제, 표준세액공제 0
+    var specialBranch = taxBranch(pensionAnnual + specialDeductionAnnual, 0, 'special');
+    // 표준세액공제 분기: 연금보험료공제 + 표준세액공제 13만 원, 특별소득공제 0
+    var standardBranch = taxBranch(pensionAnnual, R.standardTaxCredit, 'standard');
+    // 결정세액(소득세)이 작은 쪽을 적용하고, 같으면 특별소득공제를 쓴다.
+    var chosen = specialBranch.determinedTax <= standardBranch.determinedTax ? specialBranch : standardBranch;
+
+    var taxBase = chosen.taxBase;
+    var specialDeduction = chosen.mode === 'special' ? specialDeductionAnnual : 0;
+    var calculatedTax = chosen.calculatedTax;
+    var earnedCredit = chosen.earnedCredit;
+    var standardCredit = chosen.standardCredit;
+    var deductionMode = chosen.mode;
+    var determinedTax = chosen.determinedTax;
     var localTax = Math.floor(determinedTax * 0.1 + 1e-6);
     var totalIncomeTax = determinedTax + localTax;
 
@@ -269,9 +303,11 @@
       earnedIncomeDeduction: earnedDeduction,
       laborIncome: laborIncome,
       taxBase: taxBase,
+      specialDeduction: specialDeduction,
       calculatedTax: calculatedTax,
       earnedCredit: earnedCredit,
       standardCredit: standardCredit,
+      deductionMode: deductionMode,
       determinedTax: determinedTax,
       localTax: localTax,
       totalIncomeTax: totalIncomeTax,

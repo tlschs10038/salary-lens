@@ -61,7 +61,7 @@
           "입력값 저장·전송·광고 없음"
         ],
         "datePublished": "2026-12-21",
-        "dateModified": "2026-12-21",
+        "dateModified": "2026-12-24",
         "publisher": {
           "@type": "Person",
           "name": "tlschs10038",
@@ -77,7 +77,7 @@
             "name": "실수령액은 어떻게 계산하나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "세전 연봉에서 4대보험 근로자 부담금(국민연금 4.75%, 건강보험 3.595%, 장기요양보험료=건강보험료×13.14%, 고용보험 0.9%)과 소득세·지방소득세를 뺀 간이 추정값입니다. 2026년 귀속 근로소득공제, 기본세율(6~45%), 근로소득세액공제를 반영했고 본인 기본공제 150만 원과 표준세액공제 13만 원만 가정했습니다. 월 실수령액으로 입력하면 이 계산을 역산해 세전 연봉을 추정합니다."
+              "text": "세전 연봉에서 4대보험 근로자 부담금(국민연금 4.75%, 건강보험 3.595%, 장기요양보험료=건강보험료×13.14%, 고용보험 0.9%)과 소득세·지방소득세를 뺀 간이 추정값입니다. 2026년 귀속 근로소득공제, 기본세율(6~45%), 근로소득세액공제를 반영했고 본인 기본공제 150만 원과, 근로자 부담 건강보험·장기요양·고용보험료 특별소득공제(소득세법 제52조) 또는 표준세액공제 13만 원(제59조의4 제9항) 중 세액이 적은 쪽을 가정했습니다. 월 실수령액으로 입력하면 이 계산을 역산해 세전 연봉을 추정합니다."
             }
           },
           {
@@ -85,7 +85,7 @@
             "name": "초당 급여와 '근무일'은 어떤 기준인가요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "초당 급여(초급)는 한 해 실수령액을 한 해 근무시간(주당 근무시간 × 52주 × 3,600초)으로 나눈 값입니다. 예를 들어 세전 3,600만 원·주 40시간이면 연 2,080시간, 초당 약 4.16원입니다. 시간 번역에서 '1일'은 주당 근무시간을 5일로 나눈 하루 근무시간(주 40시간이면 8시간)을 뜻하며, 점심시간과 유급휴가는 따로 구분하지 않았습니다."
+              "text": "초당 급여(초급)는 한 해 실수령액을 한 해 근무시간(주당 근무시간 × 52주 × 3,600초)으로 나눈 값입니다. 예를 들어 세전 3,600만 원·주 40시간이면 연 2,080시간, 초당 약 4.18원입니다. 시간 번역에서 '1일'은 주당 근무시간을 5일로 나눈 하루 근무시간(주 40시간이면 8시간)을 뜻하며, 점심시간과 유급휴가는 따로 구분하지 않았습니다."
             }
           },
           {
@@ -181,7 +181,7 @@
             </div>
           </div>
 
-          <p class="salary-helper" id="salaryHelper" aria-live="polite">월 실수령 약 <strong>₩2,597,105</strong> · 4대보험·세금 간이 추정</p>
+          <p class="salary-helper" id="salaryHelper" aria-live="polite">월 실수령 약 <strong>₩2,609,777</strong> · 4대보험·세금 간이 추정</p>
 
           <div class="preset-block">
             <p class="mini-label" id="presetLabel">한 번에 채우기</p>
@@ -225,30 +225,30 @@
           <span class="elapsed" id="elapsed" aria-hidden="true">00:00:00</span>
         </div>
         <div class="counter-money" aria-hidden="true">₩ <span id="counterAmount">0</span></div>
-        <p class="counter-sub">지금 이 속도로 <b id="counterPerSecInline">₩4.16</b>씩 쌓이는 중</p>
+        <p class="counter-sub">지금 이 속도로 <b id="counterPerSecInline">₩4.18</b>씩 쌓이는 중</p>
         <p class="sr-only" id="rateSr" aria-live="off">초당 실수령액이 실시간으로 쌓입니다. 숫자는 화면에만 표시되고 반복 낭독하지 않습니다.</p>
 
         <div class="cup-meter" aria-hidden="true">
           <div class="cup-head"><span>다음 커피 한 잔 <i>(5,500원)</i></span><span><b id="cupPct">0%</b> · 지금까지 <b id="cupCount">0잔</b></span></div>
           <div class="cup-track"><i id="cupFill"></i></div>
-          <p class="cup-note">쌓인 돈 <b id="cupTotal">₩0</b> = 커피 <b id="cupCups">0.00잔</b><span> · 한 잔까지 <b id="cupEta">22분 1초</b></span></p>
+          <p class="cup-note">쌓인 돈 <b id="cupTotal">₩0</b> = 커피 <b id="cupCups">0.00잔</b><span> · 한 잔까지 <b id="cupEta">21분 55초</b></span></p>
         </div>
 
         <ul class="panel-conversions" aria-hidden="true">
-          <li><span>커피 5,500원</span><b id="pcCoffee">22분 1초</b></li>
-          <li><span>배달음식 22,000원</span><b id="pcDelivery">1시간 28분</b></li>
-          <li><span>스마트폰 150만 원</span><b id="pcPhone">12일 4시간</b></li>
+          <li><span>커피 5,500원</span><b id="pcCoffee">21분 55초</b></li>
+          <li><span>배달음식 22,000원</span><b id="pcDelivery">1시간 27분</b></li>
+          <li><span>스마트폰 150만 원</span><b id="pcPhone">12일 3시간</b></li>
         </ul>
 
         <dl class="rate-grid">
-          <div><dt>초당</dt><dd id="rateSec">₩4.16</dd></div>
-          <div><dt>분당</dt><dd id="rateMin">₩250</dd></div>
-          <div><dt>시간당</dt><dd id="rateHour">₩14,983</dd></div>
-          <div><dt>하루 <span id="rateDayHours">8h</span></dt><dd id="rateDay">₩119,866</dd></div>
+          <div><dt>초당</dt><dd id="rateSec">₩4.18</dd></div>
+          <div><dt>분당</dt><dd id="rateMin">₩251</dd></div>
+          <div><dt>시간당</dt><dd id="rateHour">₩15,056</dd></div>
+          <div><dt>하루 <span id="rateDayHours">8h</span></dt><dd id="rateDay">₩120,451</dd></div>
         </dl>
 
         <div class="panel-foot">
-          <p class="coffee-eta">커피 한 잔 <span>(5,500원)</span>까지 <b id="coffeeEta">22분 1초</b></p>
+          <p class="coffee-eta">커피 한 잔 <span>(5,500원)</span>까지 <b id="coffeeEta">21분 55초</b></p>
           <div class="counter-controls">
             <button type="button" class="panel-btn" id="toggleCounter" aria-pressed="false">일시정지</button>
             <button type="button" class="panel-btn" id="resetCounter">초기화</button>
@@ -261,13 +261,13 @@
     <!-- ticker -->
     <div class="ticker" aria-label="현재 환산 속도 요약">
       <div class="ticker-inner">
-        <span class="tk"><i>초당</i><b id="tkSec">₩4.16</b></span>
-        <span class="tk"><i>분당</i><b id="tkMin">₩250</b></span>
-        <span class="tk"><i>시간당</i><b id="tkHour">₩14,983</b></span>
-        <span class="tk"><i>하루</i><b id="tkDay">₩119,866</b></span>
-        <span class="tk tk-accent"><i>커피 5,500원</i><b id="tkCoffee">22분 1초</b></span>
-        <span class="tk"><i>월 실수령</i><b id="tkNet">₩2,597,105</b></span>
-        <span class="tk"><i>스마트폰 150만</i><b id="tkPhone">12일 4시간</b></span>
+        <span class="tk"><i>초당</i><b id="tkSec">₩4.18</b></span>
+        <span class="tk"><i>분당</i><b id="tkMin">₩251</b></span>
+        <span class="tk"><i>시간당</i><b id="tkHour">₩15,056</b></span>
+        <span class="tk"><i>하루</i><b id="tkDay">₩120,451</b></span>
+        <span class="tk tk-accent"><i>커피 5,500원</i><b id="tkCoffee">21분 55초</b></span>
+        <span class="tk"><i>월 실수령</i><b id="tkNet">₩2,609,777</b></span>
+        <span class="tk"><i>스마트폰 150만</i><b id="tkPhone">12일 3시간</b></span>
       </div>
     </div>
 
@@ -342,7 +342,7 @@
           <p class="kicker">5-YEAR HABIT</p>
           <h2 id="lens3-title">매일 쓰는 돈, 5년 뒤엔?</h2>
         </div>
-        <p class="ctx-chip" id="ctx3">월 실수령 ₩2,597,105 기준</p>
+        <p class="ctx-chip" id="ctx3">월 실수령 ₩2,609,777 기준</p>
       </header>
 
       <div class="habit-grid">
@@ -436,7 +436,7 @@
       </header>
 
       <p class="raise-lede" id="raiseLede">
-        연봉 <b id="raiseFrom">3,600만 원</b>에서 <b>+500만 원</b>이 오르면, 매달 통장에 더 들어오는 돈은 <em id="raiseMonthlyLead">+₩317,383</em>입니다.
+        연봉 <b id="raiseFrom">3,600만 원</b>에서 <b>+500만 원</b>이 오르면, 매달 통장에 더 들어오는 돈은 <em id="raiseMonthlyLead">+₩320,795</em>입니다.
       </p>
 
       <div class="raise-cards">
@@ -447,13 +447,13 @@
         </article>
         <article class="raise-card raise-card-key">
           <p class="stat-label"><span>세후 체감</span><span class="stat-tag">월</span></p>
-          <p class="raise-big" id="raiseNetMonthly">+₩317,383</p>
-          <p class="raise-sub">연 <b id="raiseNetAnnual">+₩3,808,595</b></p>
+          <p class="raise-big" id="raiseNetMonthly">+₩320,795</p>
+          <p class="raise-sub">연 <b id="raiseNetAnnual">+₩3,849,541</b></p>
         </article>
         <article class="raise-card">
           <p class="stat-label"><span>하루 체감</span><span class="stat-tag">365일</span></p>
-          <p class="raise-big" id="raiseNetDaily">+₩10,435</p>
-          <p class="raise-sub">실체감률 <b id="raiseRetained">76.2%</b></p>
+          <p class="raise-big" id="raiseNetDaily">+₩10,547</p>
+          <p class="raise-sub">실체감률 <b id="raiseRetained">77.0%</b></p>
         </article>
       </div>
 
@@ -491,7 +491,7 @@
 
         <div class="retain-box">
           <p class="stat-label"><span>인상분 500만 원의 행방</span><span class="stat-tag">세후 기준</span></p>
-          <p class="retain-big"><span id="raiseRetained2">76.2%</span><small>만 손에 남습니다</small></p>
+          <p class="retain-big"><span id="raiseRetained2">77.0%</span><small>만 손에 남습니다</small></p>
           <div class="retain-bar" aria-hidden="true">
             <i class="retain-net" id="raiseNetBar"></i>
             <i class="retain-cut" id="raiseTaxBar"></i>
@@ -532,11 +532,11 @@
       <div class="faq-list">
         <details>
           <summary>실수령액은 어떻게 계산하나요?</summary>
-          <p>세전 연봉에서 4대보험 근로자 부담금(국민연금 4.75%, 건강보험 3.595%, 장기요양보험료=건강보험료×13.14%, 고용보험 0.9%)과 소득세·지방소득세를 뺀 간이 추정값입니다. 2026년 귀속 근로소득공제, 기본세율(6~45%), 근로소득세액공제를 반영했고 본인 기본공제 150만 원과 표준세액공제 13만 원만 가정했습니다. 월 실수령액으로 입력하면 이 계산을 역산해 세전 연봉을 추정합니다.</p>
+          <p>세전 연봉에서 4대보험 근로자 부담금(국민연금 4.75%, 건강보험 3.595%, 장기요양보험료=건강보험료×13.14%, 고용보험 0.9%)과 소득세·지방소득세를 뺀 간이 추정값입니다. 2026년 귀속 근로소득공제, 기본세율(6~45%), 근로소득세액공제를 반영했고 본인 기본공제 150만 원과, 근로자 부담 건강보험·장기요양·고용보험료 특별소득공제(소득세법 제52조) 또는 표준세액공제 13만 원(제59조의4 제9항) 중 세액이 적은 쪽을 가정했습니다. 월 실수령액으로 입력하면 이 계산을 역산해 세전 연봉을 추정합니다.</p>
         </details>
         <details>
           <summary>초당 급여와 ‘근무일’은 어떤 기준인가요?</summary>
-          <p>초당 급여(초급)는 한 해 실수령액을 한 해 근무시간(주당 근무시간 × 52주 × 3,600초)으로 나눈 값입니다. 예를 들어 세전 3,600만 원·주 40시간이면 연 2,080시간, 초당 약 4.16원입니다. 시간 번역에서 ‘1일’은 주당 근무시간을 5일로 나눈 하루 근무시간(주 40시간이면 8시간)을 뜻하며, 점심시간과 유급휴가는 따로 구분하지 않았습니다.</p>
+          <p>초당 급여(초급)는 한 해 실수령액을 한 해 근무시간(주당 근무시간 × 52주 × 3,600초)으로 나눈 값입니다. 예를 들어 세전 3,600만 원·주 40시간이면 연 2,080시간, 초당 약 4.18원입니다. 시간 번역에서 ‘1일’은 주당 근무시간을 5일로 나눈 하루 근무시간(주 40시간이면 8시간)을 뜻하며, 점심시간과 유급휴가는 따로 구분하지 않았습니다.</p>
         </details>
         <details>
           <summary>복리와 자유일수는 어떻게 계산하나요? 투자 조언인가요?</summary>

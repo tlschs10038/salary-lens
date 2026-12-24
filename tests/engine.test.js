@@ -79,9 +79,13 @@ test('실수령액 간이 추정: 세전 3,000만 원', () => {
   near(n.totalIncomeTax, 530337, 1);
   near(n.netAnnual, 26554623, 1);
   near(n.netMonthly, 2212885.25, 0.5);
+  // 이 구간은 표준세액공제(13만 원)가 유리해 특별소득공제를 쓰지 않는다.
+  assert.equal(n.deductionMode, 'standard');
+  assert.equal(n.standardCredit, 130000);
+  assert.equal(n.specialDeduction, 0);
 });
 
-test('실수령액 간이 추정: 세전 3,600만 원 (요율 표 교차 확인)', () => {
+test('실수령액 간이 추정: 세전 3,600만 원 (특별소득공제 택일, 요율 표 교차 확인)', () => {
   const n = E.estimateNet(36000000);
   // 월 보수 300만 원: 국민연금 142,500 + 건강보험 107,850 + 장기요양 14,170 + 고용보험 27,000 = 291,520
   assert.equal(n.deductions.pensionMonthly, 142500);
@@ -90,14 +94,90 @@ test('실수령액 간이 추정: 세전 3,600만 원 (요율 표 교차 확인)
   assert.equal(n.deductions.employmentMonthly, 27000);
   assert.equal(n.deductions.insuranceMonthly, 291520);
   assert.equal(n.earnedIncomeDeduction, 10650000);
-  assert.equal(n.taxBase, 22140000);
-  near(n.calculatedTax, 2061000, 1);
+  // 특별소득공제(건강·장기요양·고용보험료 연간) = 149,020 × 12 = 1,788,240
+  assert.equal(n.specialDeduction, 1788240);
+  assert.equal(n.deductionMode, 'special');
+  // 과세표준 = 근로소득금액 25,350,000 − 기본공제 1,500,000 − 연금보험료공제 1,710,000 − 특별소득공제 1,788,240
+  assert.equal(n.taxBase, 20351760);
+  near(n.calculatedTax, 1792764, 1);
   assert.equal(n.earnedCredit, 716000); // 74만 − (3,600만−3,300만)×0.8%
-  near(n.determinedTax, 1215000, 1);
-  near(n.totalIncomeTax, 1336500, 1);
-  near(n.netAnnual, 31165260, 1);
-  near(n.netMonthly, 2597105, 0.5);
-  assert.ok(n.effectiveDeductionRate > 0.13 && n.effectiveDeductionRate < 0.14);
+  assert.equal(n.standardCredit, 0);
+  near(n.determinedTax, 1076764, 1);
+  near(n.localTax, 107676, 1);
+  near(n.totalIncomeTax, 1184440, 1);
+  near(n.netAnnual, 31317320, 1);
+  near(n.netMonthly, 2609776.67, 0.5);
+  assert.ok(n.effectiveDeductionRate > 0.12 && n.effectiveDeductionRate < 0.14);
+});
+
+test('실수령액 간이 추정: 세전 2,400만 원은 표준세액공제(13만 원)가 유리하다', () => {
+  const n = E.estimateNet(24000000);
+  assert.equal(n.deductions.pensionMonthly, 95000);
+  assert.equal(n.deductions.healthMonthly, 71900);
+  assert.equal(n.deductions.ltcMonthly, 9440);
+  assert.equal(n.deductions.employmentMonthly, 18000);
+  assert.equal(n.deductionMode, 'standard');
+  assert.equal(n.specialDeduction, 0);
+  assert.equal(n.taxBase, 12510000);
+  near(n.calculatedTax, 750600, 1);
+  near(n.earnedCredit, 412830, 1);
+  assert.equal(n.standardCredit, 130000);
+  near(n.determinedTax, 207770, 1);
+  near(n.localTax, 20777, 1);
+  near(n.totalIncomeTax, 228547, 1);
+  near(n.netAnnual, 21439373, 1);
+  near(n.netMonthly, 1786614.42, 0.5);
+});
+
+test('특별소득공제 vs 표준세액공제: 모든 구간에서 결정세액이 작은 쪽을 고른다', () => {
+  const R = E.RATES_2026;
+  const branch = (gross, useSpecial) => {
+    const n = E.estimateNet(gross);
+    const pensionAnnual = n.deductions.pensionAnnual;
+    const specialAnnual = (n.deductions.healthMonthly + n.deductions.ltcMonthly + n.deductions.employmentMonthly) * 12;
+    const deductions = Math.min(n.laborIncome, R.basicDeduction + pensionAnnual + (useSpecial ? specialAnnual : 0));
+    const taxBase = Math.max(0, Math.floor(n.laborIncome - deductions));
+    const calculatedTax = E.progressiveTax(taxBase);
+    const earnedCredit = Math.floor(E.earnedTaxCredit(calculatedTax, gross) + 1e-6);
+    const after = Math.max(0, calculatedTax - earnedCredit);
+    const standardCredit = useSpecial ? 0 : Math.min(R.standardTaxCredit, after);
+    return Math.max(0, after - standardCredit);
+  };
+  const expectedModes = {
+    20000000: 'standard',
+    24000000: 'standard',
+    26000000: 'standard',
+    30000000: 'standard',
+    36000000: 'special',
+    41000000: 'special',
+    50000000: 'special',
+    55000000: 'special',
+    70000000: 'special',
+    100000000: 'special',
+    300000000: 'special'
+  };
+  for (const [gross, mode] of Object.entries(expectedModes)) {
+    const g = Number(gross);
+    const n = E.estimateNet(g);
+    const specialTax = branch(g, true);
+    const standardTax = branch(g, false);
+    assert.equal(n.deductionMode, specialTax <= standardTax ? 'special' : 'standard', `gross ${g}`);
+    assert.equal(n.deductionMode, mode, `gross ${g} mode`);
+    assert.equal(n.determinedTax, Math.min(specialTax, standardTax), `gross ${g} tax`);
+    if (mode === 'special') {
+      assert.equal(n.standardCredit, 0, `gross ${g} standardCredit`);
+      assert.equal(n.specialDeduction, (n.deductions.healthMonthly + n.deductions.ltcMonthly + n.deductions.employmentMonthly) * 12, `gross ${g} specialDeduction`);
+    } else {
+      assert.equal(n.specialDeduction, 0, `gross ${g} specialDeduction`);
+      assert.ok(n.standardCredit > 0 && n.standardCredit <= 130000, `gross ${g} standardCredit`);
+    }
+  }
+});
+
+test('월 보수 300만·200만 원(2,000만·2,400만·3,600만) 결과가 MCP 2026 값과 월 절사 오차 안에서 일치', () => {
+  // korea_net_salary v0.8.16 (basis_year 2026, tax_free_meal 0): 300만 → 2,609,780 / 200만 → 1,786,620
+  near(E.estimateNet(36000000).netMonthly, 2609780, 4);
+  near(E.estimateNet(24000000).netMonthly, 1786620, 6);
 });
 
 test('실수령액 간이 추정: 세전 5,000만 원', () => {
@@ -107,12 +187,17 @@ test('실수령액 간이 추정: 세전 5,000만 원', () => {
   assert.equal(n.deductions.ltcMonthly, 19680);
   assert.equal(n.deductions.employmentMonthly, 37500);
   assert.equal(n.earnedIncomeDeduction, 12250000);
-  assert.equal(n.taxBase, 33875440);
-  near(n.calculatedTax, 3821316, 1);
+  assert.equal(n.deductionMode, 'special');
+  assert.equal(n.specialDeduction, 2483640);
+  assert.equal(n.taxBase, 31391800);
+  near(n.calculatedTax, 3448770, 1);
   assert.equal(n.earnedCredit, 660000);
-  near(n.totalIncomeTax, 3334447, 1);
-  near(n.netAnnual, 41807353, 1);
-  near(n.netMonthly, 3483946.08, 0.5);
+  assert.equal(n.standardCredit, 0);
+  near(n.determinedTax, 2788770, 1);
+  near(n.localTax, 278877, 1);
+  near(n.totalIncomeTax, 3067647, 1);
+  near(n.netAnnual, 42074153, 1);
+  near(n.netMonthly, 3506179.42, 0.5);
 });
 
 test('4대보험 상한: 국민연금 기준소득월액 659만 원, 건강보험료 월 4,591,740원', () => {
@@ -141,6 +226,8 @@ test('경계값: 0·음수·문자열·NaN은 안전하게 0으로 처리', () =
     assert.equal(n.netMonthly, 0);
     assert.equal(n.deductions.insuranceAnnual, 0);
     assert.equal(n.effectiveDeductionRate, 0);
+    assert.equal(n.specialDeduction, 0);
+    assert.equal(n.deductionMode, 'standard');
   }
   assert.equal(E.estimateNet('36000000').netAnnual, E.estimateNet(36000000).netAnnual);
 });
@@ -187,9 +274,9 @@ test('시급·초급·일급 환산 (세전 3,600만 원, 주 40시간)', () => 
   near(lr.perWorkday, lr.perHour * 8, 1e-9);
   assert.equal(lr.workdayHours, 8);
   assert.equal(lr.annualWorkHours, 2080);
-  near(lr.perSecond, 4.1620, 0.01);
-  near(lr.perHour, 14983.30, 1);
-  near(lr.perWorkday, 119866.38, 1);
+  near(lr.perSecond, 4.1823, 0.01);
+  near(lr.perHour, 15056.40, 1);
+  near(lr.perWorkday, 120451.23, 1);
   near(lr.monthlyNet, E.estimateNet(36000000).netMonthly, 1e-9);
 });
 
@@ -212,7 +299,7 @@ test('주당 근무시간 조정: 시간이 적을수록 초급이 커지고, 0�
 test('금액 → 근무 초 환산과 경계값', () => {
   const lr = E.laborRates(36000000, 40);
   near(E.secondsForAmount(5500, lr.perSecond), 5500 / lr.perSecond, 1e-9);
-  near(E.secondsForAmount(5500, lr.perSecond), 1321.47, 0.1);
+  near(E.secondsForAmount(5500, lr.perSecond), 1315.06, 0.1);
   assert.equal(E.secondsForAmount(0, lr.perSecond), 0);
   assert.equal(E.secondsForAmount(-500, lr.perSecond), 0);
   assert.equal(E.secondsForAmount(5500, 0), 0);
@@ -298,11 +385,11 @@ test('자유일수: 불려진 돈 ÷ 하루 생활비', () => {
   const fv5 = E.futureValue(5500, 5, 5).futureValue;
   const days = E.freeDays(fv5, netMonthly);
   near(days, fv5 / ((netMonthly * 12) / 365), 1e-9);
-  near(days, 133.24, 0.05);
+  near(days, 132.60, 0.05);
   assert.equal(E.freeDays(fv5, 0), 0);
   assert.equal(E.freeDays(0, netMonthly), 0);
   const days10 = E.freeDays(E.futureValue(5500, 5, 10).futureValue, netMonthly);
-  near(days10, 304.24, 0.1);
+  near(days10, 302.76, 0.1);
 });
 
 /* --------------------------------------------------------------- raise */
@@ -319,12 +406,14 @@ test('연봉 +500만 원 인상: 세전 3,600만 → 4,100만 원', () => {
   near(rc.netMonthlyIncrease, rc.netAnnualIncrease / 12, 1e-6);
   near(rc.netDailyIncrease, rc.netAnnualIncrease / 365, 1e-6);
 
-  near(rc.netAnnualIncrease, 3808595, 2);
-  near(rc.netMonthlyIncrease, 317382.92, 0.1);
-  near(rc.netDailyIncrease, 10434.51, 0.1);
-  near(rc.retainedPct, 76.17, 0.02);
+  near(rc.netAnnualIncrease, 3849541, 2);
+  near(rc.netMonthlyIncrease, 320795.08, 0.1);
+  near(rc.netDailyIncrease, 10546.69, 0.1);
+  near(rc.retainedPct, 76.99, 0.02);
   near(rc.insuranceIncrease, 485280, 2);
-  near(rc.taxIncrease, 706125, 2);
+  near(rc.taxIncrease, 665179, 2);
+  assert.equal(rc.before.deductionMode, 'special');
+  assert.equal(rc.after.deductionMode, 'special');
   near(rc.before.netMonthly + rc.netMonthlyIncrease, rc.after.netMonthly, 1e-6);
   assert.ok(rc.netAnnualIncrease > 0 && rc.netAnnualIncrease < rc.nominalAnnual);
 });
@@ -403,8 +492,8 @@ test('공유 한 줄 텍스트: 한 줄·핵심 숫자·URL 포함, 0원도 안�
   const text = E.buildShareText({ gross: 36000000, weeklyHours: 40, dailySpend: 5500, ratePct: 5 });
   assert.ok(!text.includes('\n'));
   assert.ok(text.includes('내 연봉은 몇 초?'));
-  assert.ok(text.includes('₩2,597,105'));
-  assert.ok(text.includes('커피 5,500원 = 22분 1초'));
+  assert.ok(text.includes('₩2,609,777'));
+  assert.ok(text.includes('커피 5,500원 = 21분 55초'));
   assert.ok(text.includes('5년 1,138만 원'));
   assert.ok(text.includes('자유 133일'));
   assert.ok(text.includes('연봉 +500만'));
